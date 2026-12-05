@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel Food Feedback System - Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth">
+  <div class="login-card">
+    <div class="hero">
+        <div class="logo">🍽️</div>
+        <h2>Hostel Food Feedback System</h2>
+        <p>A common platform for hostel students and the warden to improve food quality and dining services.</p>
+        <ul>
+            <li>📅 View the daily food menu</li>
+            <li>⭐ Rate meals and share feedback</li>
+            <li>📝 Raise complaints &amp; track their status</li>
+            <li>📊 Warden dashboard with live statistics</li>
+        </ul>
+        <div class="college">Skill Oriented Course Web Application &bull; Lakireddy Bali Reddy College of Engineering</div>
+    </div>
+    <div class="box">
+        <h1>Welcome back</h1>
+        <p class="sub">Login to continue</p>
+        <div id="alert" class="alert"></div>
+        <form id="loginForm">
+            <label>Roll Number</label>
+            <input type="text" id="roll" placeholder="Your roll number" required autofocus>
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Your password" required>
+            <button class="btn full" type="submit">Login</button>
+        </form>
+        <p style="margin-top:18px;font-size:14px">New student? <a href="register.html"><b>Register here</b></a></p>
+    </div>
+  </div>
+</div>
+
+<script>var ROOT = '';</script>
+<script src="js/common.js"></script>
+<script>
+    const m = new URLSearchParams(location.search).get('msg');
+    if (m === 'logout') { const a = document.getElementById('alert'); a.className = 'alert ok'; a.style.display = 'block'; a.textContent = 'You have been logged out successfully.'; }
+    if (m === 'login')  { const a = document.getElementById('alert'); a.className = 'alert info'; a.style.display = 'block'; a.textContent = 'Please login to continue.'; }
+
+    document.getElementById('loginForm').onsubmit = async function (e) {
+        e.preventDefault();
+        const d = await post('api/login', {
+            roll: document.getElementById('roll').value,
+            password: document.getElementById('password').value
+        }, true);
+        if (d.success) location.href = d.redirect;
+        else msg('alert', false, d.message);
+    };
+</script>
+</body>
+</html>

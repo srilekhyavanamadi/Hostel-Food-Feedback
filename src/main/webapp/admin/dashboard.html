@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warden Dashboard</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">🍽️ Hostel Food Feedback - Warden</div>
+    <div class="user"><span id="who"></span><button class="btn small light" onclick="logout()">Logout</button></div>
+</header>
+<nav class="tabs">
+    <button data-tab="overview" class="active">📊 Overview</button>
+    <button data-tab="menu">📅 Manage Menu</button>
+    <button data-tab="feedback">⭐ Student Feedback</button>
+    <button data-tab="complaints">📝 Complaints</button>
+</nav>
+
+<div class="container">
+
+    <!-- ===== OVERVIEW ===== -->
+    <div class="tab" id="tab-overview" style="display:block">
+        <div class="grid" id="stats"></div>
+        <div class="card" style="margin-top:20px">
+            <h2>Average Rating by Meal</h2>
+            <div id="bars"></div>
+        </div>
+    </div>
+
+    <!-- ===== MENU ===== -->
+    <div class="tab" id="tab-menu">
+        <div class="card">
+            <h2 id="formTitle">Add Menu Item</h2>
+            <div id="mAlert" class="alert"></div>
+            <input type="hidden" id="mId">
+            <div class="two">
+                <div><label>Day</label>
+                    <select id="mDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+                <div><label>Meal</label>
+                    <select id="mMeal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div>
+            </div>
+            <label>Menu Items</label>
+            <input type="text" id="mItems" maxlength="200" placeholder="e.g. Idli, Sambar, Chutney">
+            <button class="btn" id="saveBtn" onclick="saveMenu()">Add Menu</button>
+            <button class="btn gray" id="cancelBtn" style="display:none" onclick="resetMenuForm()">Cancel Edit</button>
+        </div>
+        <div class="card">
+            <h2>Weekly Menu</h2>
+            <div class="tbl-wrap" id="menuTable"></div>
+        </div>
+    </div>
+
+    <!-- ===== FEEDBACK ===== -->
+    <div class="tab" id="tab-feedback">
+        <div class="card">
+            <h2>Student Feedback</h2>
+            <div class="filter"><span>Filter:</span>
+                <select id="fMeal" onchange="renderFeedback()">
+                    <option value="">All meals</option><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option>
+                </select></div>
+            <div class="tbl-wrap" id="fbTable"></div>
+        </div>
+    </div>
+
+    <!-- ===== COMPLAINTS ===== -->
+    <div class="tab" id="tab-complaints">
+        <div class="card">
+            <h2>Complaints</h2>
+            <div id="cAlert" class="alert"></div>
+            <div class="filter"><span>Status:</span>
+                <select id="cStatus" onchange="loadComplaints()">
+                    <option value="">All</option><option value="PENDING">Pending</option>
+                    <option value="IN_PROGRESS">In Progress</option><option value="RESOLVED">Resolved</option>
+                </select></div>
+            <div class="tbl-wrap" id="cTable"></div>
+        </div>
+    </div>
+</div>
+
+<div class="foot">Hostel Food Feedback System &bull; Skill Oriented Course Web Application &bull; LBRCE</div>
+
+<script>var ROOT = '../';</script>
+<script src="../js/common.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

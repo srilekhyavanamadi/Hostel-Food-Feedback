@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">🍽️ Hostel Food Feedback</div>
+    <div class="user"><span id="who"></span><button class="btn small light" onclick="logout()">Logout</button></div>
+</header>
+<nav class="tabs">
+    <button data-tab="menu" class="active">📅 Daily Menu</button>
+    <button data-tab="feedback">⭐ Rate a Meal</button>
+    <button data-tab="complaint">📝 Complaints</button>
+</nav>
+
+<div class="container">
+
+    <!-- ===== MENU ===== -->
+    <div class="tab" id="tab-menu" style="display:block">
+        <div class="welcome">👋 Welcome! Check today's menu and tell us how the food was — your feedback helps the warden improve it.</div>
+        <div class="daybar" id="dayBar"></div>
+        <div class="grid" id="menuGrid"></div>
+    </div>
+
+    <!-- ===== FEEDBACK ===== -->
+    <div class="tab" id="tab-feedback">
+        <div class="card">
+            <h2>Rate a Meal</h2>
+            <div id="fbAlert" class="alert"></div>
+            <div class="two">
+                <div><label>Day</label><select id="fbDay"></select></div>
+                <div><label>Meal</label><select id="fbMeal"></select></div>
+            </div>
+            <label>Your Rating</label>
+            <div class="rate" id="rate">
+                <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+            </div>
+            <label>Comments (optional)</label>
+            <textarea id="fbText" maxlength="500" placeholder="How was the food? Taste, quantity, temperature..."></textarea>
+            <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+        </div>
+        <div class="card">
+            <h2>My Feedback History</h2>
+            <div class="tbl-wrap" id="myFeedback"></div>
+        </div>
+    </div>
+
+    <!-- ===== COMPLAINTS ===== -->
+    <div class="tab" id="tab-complaint">
+        <div class="card">
+            <h2>Raise a Complaint / Suggestion</h2>
+            <div id="cmAlert" class="alert"></div>
+            <label>Category</label>
+            <select id="cmCat">
+                <option value="">-- Select --</option>
+                <option>Hygiene</option><option>Food Quality</option>
+                <option>Portion Size</option><option>Menu Suggestion</option>
+            </select>
+            <label>Description</label>
+            <textarea id="cmDesc" maxlength="1000" placeholder="Describe the problem or your suggestion..."></textarea>
+            <label>Submit as</label>
+            <label class="radio"><input type="radio" name="cmWho" value="name" checked> 👤 With my name</label>
+            <label class="radio"><input type="radio" name="cmWho" value="anon"> 🕵️ Anonymous (the warden will not see my name)</label>
+            <p class="hint">You can always track the status of your complaint under "My Complaints", even if you submit anonymously.</p>
+            <button class="btn" onclick="raiseComplaint()">Submit Complaint</button>
+        </div>
+        <div class="card">
+            <h2>My Complaints &amp; Status</h2>
+            <div class="tbl-wrap" id="myComplaints"></div>
+        </div>
+    </div>
+</div>
+
+<div class="foot">Hostel Food Feedback System &bull; Skill Oriented Course Web Application &bull; LBRCE</div>
+
+<script>var ROOT = '../';</script>
+<script src="../js/common.js"></script>
+<script src="../js/student.js"></script>
+</body>
+</html>
